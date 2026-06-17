@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Help & Support</title>
+  <style>
+    :root{
+      --bg:#f7f9fc; --card:#fff; --accent:#1366d6; --muted:#6b7280;
+      --radius:10px; font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    html,body{height:100%; margin:0; background:var(--bg); color:#111;}
+    .container{max-width:980px; margin:40px auto; padding:24px;}
+    header{display:flex; gap:16px; align-items:center; margin-bottom:20px;}
+    .logo{width:56px;height:56px;border-radius:8px;background:linear-gradient(135deg,#1e90ff,#7b61ff);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:20px}
+    h1{margin:0;font-size:1.5rem}
+    p.lead{margin:4px 0 0;color:var(--muted)}
+    .search{margin:20px 0; display:flex; gap:8px;}
+    .search input{flex:1;padding:12px 14px;border-radius:8px;border:1px solid #e6e9ef;background:#fff}
+    .card{background:var(--card);border-radius:var(--radius);box-shadow:0 6px 18px rgba(16,24,40,0.06);padding:18px;margin-bottom:16px;}
+    .faq-item{border-top:1px solid #f1f4f8}
+    .faq-button{width:100%;text-align:left;padding:14px 0;display:flex;align-items:center;justify-content:space-between;border:0;background:transparent;font-size:1rem;cursor:pointer}
+    .faq-panel{padding:0 0 14px;color:var(--muted);line-height:1.5;display:none}
+    .faq-button[aria-expanded="true"] + .faq-panel{display:block}
+    .contact-grid{display:grid;grid-template-columns:1fr 320px;gap:18px}
+    @media (max-width:820px){.contact-grid{grid-template-columns:1fr}}
+    label{display:block;font-size:.85rem;margin-bottom:6px;color:var(--muted)}
+    input[type="text"],input[type="email"],textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e6e9ef;background:#fff}
+    textarea{min-height:120px;resize:vertical}
+    .btn{background:var(--accent);color:white;padding:10px 14px;border-radius:8px;border:0;cursor:pointer}
+    .muted{color:var(--muted);font-size:.9rem}
+    .hidden{display:none}
+    .small{font-size:.85rem}
+    .tag{display:inline-block;background:#eef5ff;color:var(--accent);padding:4px 8px;border-radius:999px;font-size:.75rem;margin-right:6px}
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="logo">H</div>
+      <div>
+        <h1>Help & Support</h1>
+        <p class="lead">Find answers, troubleshooting steps, and contact options for this website.</p>
+      </div>
+    </header>
+
+    <section class="card" aria-labelledby="search-heading">
+      <h2 id="search-heading" class="small">Search the help center</h2>
+      <div class="search">
+        <input id="q" type="search" placeholder="Search FAQs, e.g. 'payment', 'login', 'analytics'">
+        <button id="clear" class="btn" type="button">Clear</button>
+      </div>
+      <p id="results-info" class="muted small">Showing all FAQs</p>
+    </section>
+
+    <section id="faqs" class="card" aria-labelledby="faq-heading">
+      <h2 id="faq-heading" class="small">Frequently asked questions</h2>
+
+      <div id="faq-list">
+        <div class="faq-item" data-tags="login account">
+          <button class="faq-button" aria-expanded="false">
+            How do I reset my password?
+            <span class="muted small">›</span>
+          </button>
+          <div class="faq-panel">
+            <p>Go to the login page and click "Forgot password". Enter your account email and follow the reset link we send. If you don't receive it, check spam and ensure your email is verified.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" data-tags="payment billing subscription">
+          <button class="faq-button" aria-expanded="false">How do I update my billing information?</button>
+          <div class="faq-panel">
+            <p>Open Settings → Billing and click "Update payment method". You can add a new card or change your billing address. For invoices, visit Settings → Invoices.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" data-tags="integration api analytics">
+          <button class="faq-button" aria-expanded="false">Is there an API I can use?</button>
+          <div class="faq-panel">
+            <p>Yes. We provide a REST API documented at /docs/api. You will need to create an API token in your profile to authenticate requests.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" data-tags="performance speed caching">
+          <button class="faq-button" aria-expanded="false">My site is slow — what can I do?</button>
+          <div class="faq-panel">
+            <p>Check your hosting plan and network latency. Use caching, compress images, and enable gzip/brotli. If you use our CDN, ensure files are properly cached and headers set.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" data-tags="contact support">
+          <button class="faq-button" aria-expanded="false">How do I contact support?</button>
+          <div class="faq-panel">
+            <p>Use the contact form on the right, or email support@example.com. Include a clear description, screenshots, and the URL where the problem occurs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="small">Contact support</h2>
+      <div class="contact-grid">
+        <div>
+          <form id="contactForm" novalidate>
+            <div>
+              <label for="name">Your name</label>
+              <input id="name" name="name" type="text" required placeholder="Jane Doe">
+            </div>
+            <div style="margin-top:12px">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required placeholder="you@example.com">
+            </div>
+            <div style="margin-top:12px">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" required placeholder="Describe the issue and include URLs/screenshots..."></textarea>
+            </div>
+
+            <div style="display:flex;gap:8px;align-items:center;margin-top:12px">
+              <button class="btn" type="submit">Send message</button>
+              <div id="form-status" class="muted small" aria-live="polite"></div>
+            </div>
+          </form>
+
+          <p class="muted small" style="margin-top:12px">Tip: include the page URL and a screenshot for faster help.</p>
+        </div>
+
+        <aside class="card" style="padding:12px;">
+          <p class="small"><span class="tag">Support hours</span>Mon–Fri 09:00–18:00 (UTC)</p>
+          <p class="small"><strong>Email</strong><br>support@example.com</p>
+          <p class="small"><strong>Docs</strong><br><a href="/docs">/docs</a></p>
+        </aside>
+      </div>
+    </section>
+
+    <footer style="text-align:center;margin-top:18px" class="muted small">© <span id="year"></span> YourSite — Help center</footer>
+  </main>
+
+  <script>
+    // Init
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Accordion behavior (keyboard accessible)
+    document.querySelectorAll('.faq-button').forEach(btn=>{
+      btn.addEventListener('click', ()=> {
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        // close others
+        document.querySelectorAll('.faq-button').forEach(b => b.setAttribute('aria-expanded','false'));
+        // toggle this
+        btn.setAttribute('aria-expanded', String(!expanded));
+      });
+      btn.addEventListener('keydown', (e)=>{
+        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); btn.click(); }
+      });
+    });
+
+    // Search/filter
+    const q = document.getElementById('q');
+    const clear = document.getElementById('clear');
+    const resultsInfo = document.getElementById('results-info');
+    const faqItems = Array.from(document.querySelectorAll('#faq-list .faq-item'));
+
+    function updateFilter(){
+      const term = q.value.trim().toLowerCase();
+      let shown = 0;
+      faqItems.forEach(item=>{
+        const text = (item.innerText + ' ' + (item.dataset.tags||'')).toLowerCase();
+        const match = term === '' || text.includes(term);
+        item.style.display = match ? '' : 'none';
+        if(match) shown++;
+        // collapse matched items by default
+        item.querySelector('.faq-button').setAttribute('aria-expanded','false');
+      });
+      resultsInfo.textContent = shown === faqItems.length
+        ? 'Showing all FAQs'
+        : (shown ? 'Showing ' + shown + ' result' + (shown>1?'s':'') : 'No results');
+    }
+
+    q.addEventListener('input', updateFilter);
+    clear.addEventListener('click', ()=> { q.value=''; updateFilter(); q.focus(); });
+
+    // Contact form: example client-side submission, falls back to mailto
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('form-status');
+
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      status.textContent = '';
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const message = form.message.value.trim();
+      if(!name || !email || !message){ status.textContent = 'Please fill all required fields.'; return; }
+
+      // Try to POST to /api/contact (configure on server). If not available, use mailto fallback.
+      try {
+        const resp = await fetch('/api/contact', {
+          method: 'POST',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({name,email,message,source:location.href})
+        });
+        if(resp.ok){
+          status.textContent = 'Message sent. We will reply by email.';
+          form.reset();
+        } else {
+          throw new Error('server error');
+        }
+      } catch(err){
+        // fallback: mailto
+        const subject = encodeURIComponent('Support request from ' + (name || email));
+        const body = encodeURIComponent(message + '\n\n---\nPage: ' + location.href + '\nName: ' + name + '\nEmail: ' + email);
+        window.location.href = 'mailto:support@example.com?subject=' + subject + '&body=' + body;
+        status.textContent = 'No API configured — opening your email client as a fallback.';
+      }
+    });
+
+    // Small accessibility: focus search on "/" key
+    window.addEventListener('keydown', (e)=>{
+      if(e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA'){
+        e.preventDefault(); q.focus();
+      }
+    });
+
+    // Initial filter
+    updateFilter();
+  </script>
+</body>
+</html>
